@@ -1,0 +1,7 @@
+# Exceções revisadas (VEX simplificado). Toda entrada precisa de justificativa e data de expiração.
+#
+# CVE-2025-47273 (setuptools 70.3.0): o setuptools é REMOVIDO da imagem final
+# (ver Dockerfile) e o pipeline comprova isso no passo "Assert no setuptools in image".
+# O Trivy continua apontando a versão a partir dos metadados do interpretador Python
+# da imagem base, por isso o achado é um falso positivo para esta imagem.
+CVE-2025-47273 exp:2027-06-30

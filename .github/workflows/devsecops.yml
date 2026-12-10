@@ -136,9 +136,16 @@ jobs:
           load: true
           tags: ${{ env.IMAGE_NAME }}:${{ github.sha }}
 
+      - name: Assert no setuptools in image (justifica a exceção do .trivyignore)
+        run: |
+          docker run --rm --entrypoint python ${{ env.IMAGE_NAME }}:${{ github.sha }} -c \
+            "import importlib.util,sys; sys.exit(1 if importlib.util.find_spec('setuptools') else 0)"
+          echo "setuptools ausente da imagem final"
+
       - name: Trivy image scan (fail on fixable HIGH/CRITICAL)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          trivyignores: .trivyignore
           image-ref: ${{ env.IMAGE_NAME }}:${{ github.sha }}
           severity: HIGH,CRITICAL
           ignore-unfixed: true

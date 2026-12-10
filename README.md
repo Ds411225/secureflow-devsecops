@@ -52,6 +52,7 @@ Segurança que fica só no fim do processo chega tarde e custa caro. O SecureFlo
 - **Container:** build multi-stage, usuário sem privilégios (UID 10001), `apt-get upgrade` na base, sem docs da API em produção, sem header `server`, `HEALTHCHECK`.
 - **Kubernetes:** namespace com Pod Security `restricted`, `runAsNonRoot`, `readOnlyRootFilesystem`, `drop: ALL`, `seccompProfile: RuntimeDefault`, sem token de ServiceAccount montado, limites de CPU e memória, probes e NetworkPolicy *default deny*.
 - **API:** validação de entrada com Pydantic e cabeçalhos de segurança (CSP, X-Frame-Options, nosniff, Referrer-Policy…).
+- **Exceções controladas:** o `.trivyignore` só aceita entradas com justificativa e data de expiração, e o pipeline comprova a mitigação (ex.: `setuptools` removido da imagem).
 - **Testes de política:** um manifest propositalmente inseguro (`policy/conftest/tests/bad-deployment.yaml`) **precisa ser recusado** pelo OPA e pelo Kyverno; se passar, o CI falha.
 
 ## 📁 Estrutura
