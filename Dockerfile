@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # ---------- build stage ----------
-FROM python:3.12-slim AS build
+FROM python:3.13-slim AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
 COPY app/requirements.txt .
@@ -10,7 +10,7 @@ RUN python -m venv /venv \
  && (/venv/bin/pip uninstall -y setuptools wheel || true)
 
 # ---------- runtime stage ----------
-FROM python:3.12-slim AS runtime
+FROM python:3.13-slim AS runtime
 LABEL org.opencontainers.image.source="https://github.com/Ds411225/secureflow-devsecops" \
       org.opencontainers.image.description="SecureFlow API - DevSecOps reference pipeline" \
       org.opencontainers.image.licenses="MIT"
