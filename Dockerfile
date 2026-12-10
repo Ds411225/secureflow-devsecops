@@ -6,8 +6,8 @@ WORKDIR /build
 COPY app/requirements.txt .
 RUN python -m venv /venv \
  && /venv/bin/pip install --upgrade pip \
- && /venv/bin/pip install --upgrade "setuptools>=78.1.1" \
- && /venv/bin/pip install -r requirements.txt
+ && /venv/bin/pip install -r requirements.txt \
+ && (/venv/bin/pip uninstall -y setuptools wheel || true)
 
 # ---------- runtime stage ----------
 FROM python:3.12-slim AS runtime
@@ -15,7 +15,10 @@ LABEL org.opencontainers.image.source="https://github.com/Ds411225/secureflow-de
       org.opencontainers.image.description="SecureFlow API - DevSecOps reference pipeline" \
       org.opencontainers.image.licenses="MIT"
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
- && pip install --no-cache-dir --upgrade "setuptools>=78.1.1" \
+ && (pip uninstall -y setuptools wheel || true) \
+ && rm -rf /usr/local/lib/python3.12/ensurepip /usr/local/lib/python3.12/site-packages/_distutils_hack \
+      /usr/local/lib/python3.12/site-packages/pkg_resources /usr/local/lib/python3.12/site-packages/setuptools* \
+ && find / -xdev \( -iname 'setuptools-*.whl' -o -iname 'setuptools-*.dist-info' -o -iname 'setuptools-*.egg-info' \) -prune -exec rm -rf {} + \
  && find /usr/local /root -name '*.pyc' -delete \
  && groupadd --system --gid 10001 app \
  && useradd --system --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
