@@ -1,0 +1,3 @@
+# SecureFlow - configuração do Gitleaks
+[extend]
+useDefault = true

@@ -1,0 +1,17 @@
+# Intentionally insecure manifest: CI asserts that the policies reject it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: insecure
+spec:
+  selector:
+    matchLabels: {app: insecure}
+  template:
+    metadata:
+      labels: {app: insecure}
+    spec:
+      containers:
+        - name: app
+          image: docker.io/library/nginx:latest
+          securityContext:
+            privileged: true

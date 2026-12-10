@@ -1,0 +1,9 @@
+.git
+.github
+tests
+k8s
+policy
+deploy
+docs
+**/__pycache__
+*.md
