@@ -10,7 +10,6 @@ from __future__ import annotations
 import os
 import uuid
 from contextlib import asynccontextmanager
-from typing import Dict
 
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
@@ -37,7 +36,7 @@ class Item(ItemIn):
     id: str
 
 
-_store: Dict[str, Item] = {}
+_store: dict[str, Item] = {}
 
 
 @asynccontextmanager

@@ -110,7 +110,7 @@ jobs:
           echo "insecure manifest correctly rejected"
       - name: Kyverno CLI tests
         run: |
-          docker run --rm -v "$PWD:/work" -w /work ghcr.io/kyverno/kyverno-cli:latest \
+          docker run --rm -v "$PWD:/work" -w /work ghcr.io/kyverno/kyverno-cli:v1.15.0 \
             test policy/kyverno/tests
 
   # ------------------------------- 6. Build, scan, SBOM, sign and attest image

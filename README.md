@@ -90,6 +90,7 @@ cosign verify ghcr.io/ds411225/secureflow-api:0.1.0 \
 - [ ] Deploy em cluster (AKS/EKS) com Argo CD e Kyverno em modo *Enforce*
 - [ ] Gate de *policy exceptions* com aprovação via PR
 - [ ] Dashboard de vulnerabilidades (DefectDojo) consolidando SARIF/SBOM
+- [ ] Migrar as políticas Kyverno para `ValidatingPolicy`/`ImageValidatingPolicy` (CEL, Kyverno 1.20+)
 - [ ] Renovate para atualização automática de dependências
 
 ## 👤 Autor
