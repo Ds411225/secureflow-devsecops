@@ -6,6 +6,7 @@ WORKDIR /build
 COPY app/requirements.txt .
 RUN python -m venv /venv \
  && /venv/bin/pip install --upgrade pip \
+ && /venv/bin/pip install --upgrade "setuptools>=78.1.1" \
  && /venv/bin/pip install -r requirements.txt
 
 # ---------- runtime stage ----------
@@ -14,6 +15,8 @@ LABEL org.opencontainers.image.source="https://github.com/Ds411225/secureflow-de
       org.opencontainers.image.description="SecureFlow API - DevSecOps reference pipeline" \
       org.opencontainers.image.licenses="MIT"
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
+ && pip install --no-cache-dir --upgrade "setuptools>=78.1.1" \
+ && find /usr/local /root -name '*.pyc' -delete \
  && groupadd --system --gid 10001 app \
  && useradd --system --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
 ENV PATH="/venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DISABLE_DOCS=1
